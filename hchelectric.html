@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>HCH Electric — EV Parts · India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════
+   WORDPRESS BLOCK EDITOR COMPATIBLE THEME
+   Each section = 1 Gutenberg block / ACF field
+   Products = WooCommerce product loop
+   ═══════════════════════════════════════════════ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --dark:#090C0E;
+  --dark2:#101418;
+  --dark3:#161B20;
+  --surface:rgba(255,255,255,0.04);
+  --card:#F2F5F7;
+  --card-hover:#EAECEF;
+  --cyan:#00C8FF;
+  --green:#00E87A;
+  --cyan-glow:rgba(0,200,255,0.15);
+  --green-glow:rgba(0,232,122,0.12);
+  --ink:#0B0E11;
+  --ink-mid:#52575E;
+  --ink-light:#9EA4AD;
+  --border-dark:rgba(255,255,255,0.06);
+  --border-light:rgba(0,0,0,0.07);
+  --f-head:'Syne',sans-serif;
+  --f-body:'Outfit',sans-serif;
+  --f-mono:'DM Mono',monospace;
+  --r:12px;
+  --r-sm:8px;
+}
+html{scroll-behavior:smooth;font-size:15px;}
+body{background:var(--dark);color:#fff;font-family:var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{height:3px;width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border-dark);border-radius:3px;}
+
+/* ════════════════════════════════
+   BLOCK: TICKER
+   WP: Custom HTML block / plugin
+   ════════════════════════════════ */
+.hch-ticker{
+  background:var(--cyan);
+  color:var(--dark);
+  padding:7px 0;
+  overflow:hidden;
+  white-space:nowrap;
+  font-family:var(--f-mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  font-weight:500;
+  /* WP block: class="hch-ticker" */
+}
+.hch-ticker__track{
+  display:inline-flex;
+  animation:ticker-scroll 35s linear infinite;
+}
+.hch-ticker__track span{padding:0 20px;}
+.hch-ticker__track .dot{opacity:.35;padding:0 2px;}
+@keyframes ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ════════════════════════════════
+   BLOCK: SITE HEADER / NAV
+   WP: Site Header block (theme.json)
+   ════════════════════════════════ */
+.hch-header{
+  background:rgba(9,12,14,.97);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border-dark);
+  position:sticky;
+  top:0;
+  z-index:300;
+}
+.hch-header__inner{
+  max-width:1280px;
+  margin:0 auto;
+  padding:0 16px;
+  height:58px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+/* Logo — WP: Site Logo block */
+.hch-logo{flex-shrink:0;display:flex;align-items:center;}
+.hch-logo img{height:38px;width:auto;object-fit:contain;}
+/* Search — WP: WooCommerce Product Search block */
+.hch-search{
+  flex:1;
+  position:relative;
+  max-width:380px;
+}
+.hch-search__input{
+  width:100%;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border-dark);
+  border-radius:var(--r-sm);
+  padding:8px 14px 8px 34px;
+  color:#fff;
+  font-family:var(--f-body);
+  font-size:13px;
+  outline:none;
+  transition:border-color .15s,background .15s;
+}
+.hch-search__input::placeholder{color:rgba(255,255,255,.22);}
+.hch-search__input:focus{border-color:var(--cyan);background:rgba(0,200,255,.04);}
+.hch-search__ico{
+  position:absolute;left:10px;top:50%;
+  transform:translateY(-50%);
+  color:rgba(255,255,255,.22);
+  font-size:14px;pointer-events:none;
+}
+/* Cart — WP: WooCommerce Mini Cart block */
+.hch-cart-btn{
+  display:flex;align-items:center;gap:7px;
+  background:var(--cyan);
+  color:var(--dark);
+  border:none;
+  padding:9px 14px;
+  border-radius:var(--r-sm);
+  font-family:var(--f-head);
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .15s,transform .1s;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.hch-cart-btn:hover{background:#1DD4FF;transform:translateY(-1px);}
+.hch-cart-btn__count{
+  background:var(--dark);
+  color:var(--cyan);
+  font-family:var(--f-mono);
+  font-size:10px;
+  min-width:17px;height:17px;
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 3px;
+}
+
+/* ════════════════════════════════
+   BLOCK: HERO
+   WP: Cover block / Group block
+   Editable: headline, subtext, stats
+   ════════════════════════════════ */
+.hch-hero{
+  /* WP block: class="hch-hero" */
+  max-width:1280px;
+  margin:0 auto;
+  padding:40px 16px 32px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:28px;
+  border-bottom:1px solid var(--border-dark);
+  position:relative;
+  overflow:hidden;
+}
+/* glow orbs — CSS only, no JS */
+.hch-hero::before{
+  content:'';
+  position:absolute;
+  top:-80px;right:-80px;
+  width:360px;height:360px;
+  background:radial-gradient(circle,rgba(0,200,255,.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hch-hero::after{
+  content:'';
+  position:absolute;
+  bottom:-60px;left:20%;
+  width:280px;height:280px;
+  background:radial-gradient(circle,rgba(0,232,122,.05) 0%,transparent 65%);
+  pointer-events:none;
+}
+/* WP: Paragraph block — editable kicker text */
+.hch-hero__kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--f-mono);
+  font-size:10px;letter-spacing:.12em;
+  color:var(--cyan);
+  margin-bottom:10px;
+}
+.hch-hero__kicker::before{content:'';width:18px;height:1px;background:var(--cyan);}
+/* WP: Heading block — editable H1 */
+.hch-hero__h1{
+  font-family:var(--f-head);
+  font-size:clamp(26px,7vw,52px);
+  font-weight:800;
+  line-height:1.05;
+  letter-spacing:-.025em;
+  color:#fff;
+  margin-bottom:10px;
+}
+.hch-hero__h1 .c{color:var(--cyan);}
+.hch-hero__h1 .g{color:var(--green);}
+/* WP: Paragraph block */
+.hch-hero__sub{
+  font-size:13.5px;
+  color:rgba(255,255,255,.38);
+  line-height:1.65;
+  max-width:460px;
+}
+/* WP: Columns block — stats row */
+.hch-hero__stats{
+  display:flex;
+  gap:0;
+  padding-top:24px;
+  border-top:1px solid var(--border-dark);
+}
+.hch-hero__stat{
+  flex:1;
+  padding-right:16px;
+  border-right:1px solid var(--border-dark);
+  margin-right:16px;
+}
+.hch-hero__stat:last-child{border-right:none;margin-right:0;padding-right:0;}
+.hch-hero__stat-num{
+  font-family:var(--f-head);
+  font-size:22px;font-weight:800;
+  color:#fff;line-height:1;margin-bottom:3px;
+}
+.hch-hero__stat-num span{color:var(--cyan);}
+.hch-hero__stat-label{
+  font-family:var(--f-mono);
+  font-size:9px;color:rgba(255,255,255,.25);
+  letter-spacing:.1em;white-space:nowrap;
+}
+
+/* ════════════════════════════════
+   BLOCK: BRAND FILTER RAIL
+   WP: Custom block / shortcode
+   [hch_brand_filter] in WP
+   Brands = WooCommerce Product Attribute
+   ════════════════════════════════ */
+.hch-brands{
+  border-bottom:1px solid var(--border-dark);
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  /* WP block: class="hch-brands" */
+}
+.hch-brands::-webkit-scrollbar{display:none;}
+.hch-brands__inner{
+  max-width:1280px;
+  margin:0 auto;
+  padding:0 16px;
+  display:flex;
+  align-items:stretch;
+  gap:0;
+  height:44px;
+  white-space:nowrap;
+}
+.hch-brands__label{
+  font-family:var(--f-mono);
+  font-size:9px;letter-spacing:.13em;
+  color:rgba(255,255,255,.2);
+  display:flex;align-items:center;
+  flex-shrink:0;margin-right:12px;
+  text-transform:uppercase;
+}
+/* Each brand = WooCommerce product_attribute term */
+.hch-brand-chip{
+  display:flex;align-items:center;
+  padding:0 14px;
+  font-family:var(--f-mono);
+  font-size:11px;
+  color:rgba(255,255,255,.38);
+  letter-spacing:.04em;
+  border-right:1px solid var(--border-dark);
+  cursor:pointer;
+  transition:color .15s,background .15s;
+  flex-shrink:0;
+  white-space:nowrap;
+  border-radius:0;
+}
+.hch-brand-chip:first-of-type{border-left:1px solid var(--border-dark);}
+.hch-brand-chip:hover{color:#fff;background:var(--surface);}
+.hch-brand-chip.active{color:var(--dark);background:var(--cyan);border-color:var(--cyan);}
+.hch-brand-chip.active+.hch-brand-chip{border-left:1px solid transparent;}
+
+/* ════════════════════════════════
+   BLOCK: CATEGORY NAV BAR
+   WP: Product Categories block
+   [product_categories] shortcode
+   ════════════════════════════════ */
+.hch-catbar-wrap{
+  background:var(--dark2);
+  border-bottom:1px solid var(--border-dark);
+  position:sticky;
+  top:58px;
+  z-index:200;
+  /* WP block: class="hch-catbar-wrap" */
+}
+.hch-catbar{
+  max-width:1280px;
+  margin:0 auto;
+  padding:0 16px;
+  display:flex;
+  gap:2px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+  height:48px;
+  align-items:center;
+}
+.hch-catbar::-webkit-scrollbar{display:none;}
+/* Each pill = WooCommerce product_cat term */
+.hch-cat{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 12px;
+  border-radius:var(--r-sm);
+  font-family:var(--f-body);
+  font-size:12.5px;font-weight:500;
+  color:rgba(255,255,255,.4);
+  cursor:pointer;
+  white-space:nowrap;flex-shrink:0;
+  transition:all .13s;
+  border:1px solid transparent;
+}
+.hch-cat:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.05);}
+.hch-cat.active{color:var(--dark);background:var(--cyan);border-color:var(--cyan);font-weight:600;}
+.hch-cat__ico{font-size:13px;line-height:1;}
+.hch-cat__cnt{font-family:var(--f-mono);font-size:9px;opacity:.55;}
+
+/* ════════════════════════════════
+   BLOCK: PRODUCT GRID
+   WP: WooCommerce Products block
+   Managed entirely in WooCommerce
+   Products → Add New
+   ════════════════════════════════ */
+.hch-shop{
+  max-width:1280px;
+  margin:0 auto;
+  padding:24px 16px 72px;
+}
+.hch-shop__head{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+  gap:8px;
+}
+.hch-shop__title{
+  font-family:var(--f-head);
+  font-size:11px;font-weight:700;
+  letter-spacing:.14em;
+  color:rgba(255,255,255,.25);
+  text-transform:uppercase;
+}
+.hch-shop__count{
+  font-family:var(--f-mono);
+  font-size:11px;
+  color:rgba(255,255,255,.16);
+}
+/* WooCommerce: ul.products */
+.hch-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+}
+@media(min-width:480px){.hch-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:720px){.hch-grid{grid-template-columns:repeat(4,1fr);}}
+@media(min-width:960px){.hch-grid{grid-template-columns:repeat(5,1fr);}}
+@media(min-width:1200px){.hch-grid{grid-template-columns:repeat(6,1fr);}}
+
+/* WooCommerce: li.product */
+.hch-product{
+  background:var(--card);
+  border-radius:var(--r);
+  overflow:hidden;
+  border:1px solid var(--border-light);
+  transition:transform .15s,box-shadow .15s;
+  cursor:pointer;
+  position:relative;
+  display:flex;flex-direction:column;
+}
+.hch-product:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 1.5px rgba(0,200,255,.18);
+}
+/* WooCommerce: .woocommerce-loop-product__link */
+.hch-product__img{
+  background:var(--card-hover);
+  aspect-ratio:1/1;
+  display:flex;align-items:center;justify-content:center;
+  font-size:36px;
+  position:relative;
+  border-bottom:1px solid var(--border-light);
+  overflow:hidden;
+  flex-shrink:0;
+}
+.hch-product__img img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .2s;
+}
+.hch-product:hover .hch-product__img img{transform:scale(1.04);}
+/* WooCommerce: .onsale / custom badge */
+.hch-badge{
+  position:absolute;top:7px;left:7px;
+  font-family:var(--f-mono);
+  font-size:8.5px;letter-spacing:.06em;
+  padding:2.5px 6px;border-radius:4px;
+  font-weight:500;line-height:1.4;
+}
+.b-s{background:#E6F9EE;color:#1A7840;}
+.b-h{background:#FFF0E0;color:#B05800;}
+.b-n{background:#E0F3FF;color:#005FA0;}
+.b-d{background:#0A0C0E;color:var(--cyan);}
+/* Quick add — shown on hover */
+.hch-product__qadd{
+  position:absolute;bottom:7px;right:7px;
+  width:28px;height:28px;
+  background:var(--dark);color:var(--cyan);
+  border:none;border-radius:6px;
+  font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  opacity:0;transform:scale(.8);
+  transition:opacity .15s,transform .15s,background .15s;
+  pointer-events:none;
+}
+.hch-product:hover .hch-product__qadd{opacity:1;transform:scale(1);pointer-events:all;}
+.hch-product__qadd:hover{background:var(--cyan);color:var(--dark);}
+/* WooCommerce: .woocommerce-loop-product__title */
+.hch-product__body{padding:10px 10px 11px;flex:1;display:flex;flex-direction:column;}
+.hch-product__sku{
+  font-family:var(--f-mono);
+  font-size:8.5px;color:var(--ink-light);
+  letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hch-product__name{
+  font-family:var(--f-head);
+  font-size:12.5px;font-weight:700;
+  color:var(--ink);line-height:1.3;
+  margin-bottom:8px;flex:1;
+}
+/* WooCommerce: .price */
+.hch-product__foot{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:4px;
+  margin-top:auto;
+}
+.hch-product__price{
+  font-family:var(--f-head);
+  font-size:15px;font-weight:800;
+  color:var(--ink);line-height:1;
+}
+.hch-product__note{
+  font-family:var(--f-mono);
+  font-size:8px;color:var(--ink-light);
+  letter-spacing:.04em;margin-top:2px;
+}
+/* WooCommerce: custom field — moq */
+.hch-moq{
+  background:rgba(0,200,255,.1);
+  color:#005878;
+  border:1px solid rgba(0,200,255,.15);
+  font-family:var(--f-mono);
+  font-size:8.5px;letter-spacing:.04em;
+  padding:2.5px 6px;border-radius:4px;
+  white-space:nowrap;font-weight:500;flex-shrink:0;
+}
+/* WooCommerce: add_to_cart button */
+.hch-product__cart{
+  width:28px;height:28px;
+  background:var(--ink);color:#fff;
+  border:none;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;flex-shrink:0;
+  transition:background .15s,transform .1s;
+  font-size:13px;
+}
+.hch-product__cart:hover{background:#2A2E35;transform:scale(1.08);}
+
+/* ════════════════════════════════
+   BLOCK: CART DRAWER
+   WP: WooCommerce Cart / offcanvas plugin
+   ════════════════════════════════ */
+.hch-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.65);
+  z-index:800;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s;
+}
+.hch-overlay.open{opacity:1;pointer-events:all;}
+.hch-drawer{
+  position:fixed;
+  top:0;right:0;bottom:0;
+  width:min(400px,100vw);
+  background:var(--dark2);
+  border-left:1px solid var(--border-dark);
+  z-index:801;
+  transform:translateX(100%);
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+}
+.hch-drawer.open{transform:translateX(0);}
+.hch-drawer__hd{
+  padding:18px 18px 16px;
+  border-bottom:1px solid var(--border-dark);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.hch-drawer__title{font-family:var(--f-head);font-size:16px;font-weight:800;color:#fff;}
+.hch-drawer__close{
+  width:30px;height:30px;
+  background:rgba(255,255,255,.07);border:none;
+  border-radius:6px;color:rgba(255,255,255,.5);
+  font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s;
+}
+.hch-drawer__close:hover{background:rgba(255,255,255,.12);color:#fff;}
+.hch-drawer__items{
+  flex:1;overflow-y:auto;
+  padding:12px 16px;
+  display:flex;flex-direction:column;gap:8px;
+  -webkit-overflow-scrolling:touch;
+}
+.hch-empty{
+  text-align:center;padding:52px 0;
+  color:rgba(255,255,255,.2);font-size:13px;
+}
+.hch-empty__ico{font-size:34px;display:block;margin-bottom:10px;opacity:.3;}
+.hch-ci{
+  background:rgba(255,255,255,.05);
+  border-radius:var(--r-sm);padding:11px;
+  display:flex;gap:10px;align-items:flex-start;
+  border:1px solid rgba(255,255,255,.05);
+}
+.hch-ci__ico{
+  width:38px;height:38px;
+  background:rgba(255,255,255,.07);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.hch-ci__info{flex:1;min-width:0;}
+.hch-ci__name{font-size:12px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:2px;}
+.hch-ci__spec{font-family:var(--f-mono);font-size:9px;color:rgba(255,255,255,.26);margin-bottom:6px;}
+.hch-ci__row{display:flex;align-items:center;gap:6px;}
+.qty{display:flex;align-items:center;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden;}
+.qty__btn{
+  width:24px;height:24px;background:none;border:none;
+  color:rgba(255,255,255,.5);font-size:14px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .1s;
+}
+.qty__btn:hover{background:rgba(255,255,255,.1);color:#fff;}
+.qty__val{font-family:var(--f-mono);font-size:11px;color:#fff;min-width:20px;text-align:center;}
+.hch-ci__price{font-family:var(--f-head);font-size:13px;font-weight:700;color:var(--cyan);margin-left:auto;}
+.hch-ci__rm{background:none;border:none;color:rgba(255,255,255,.18);font-size:12px;cursor:pointer;transition:color .15s;}
+.hch-ci__rm:hover{color:#ff6060;}
+.hch-drawer__ft{
+  padding:16px 18px;
+  border-top:1px solid var(--border-dark);
+  flex-shrink:0;
+}
+.hch-drawer__tot-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.hch-drawer__tot-lbl{font-size:12px;color:rgba(255,255,255,.35);}
+.hch-drawer__tot-val{font-family:var(--f-head);font-size:20px;font-weight:800;color:#fff;}
+.hch-drawer__gst{font-family:var(--f-mono);font-size:9.5px;color:rgba(255,255,255,.2);margin-bottom:12px;letter-spacing:.04em;}
+/* WooCommerce: checkout button → WhatsApp redirect */
+.hch-wa-btn{
+  width:100%;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:#25D366;color:#fff;border:none;
+  padding:14px;border-radius:var(--r);
+  font-family:var(--f-head);font-size:14px;font-weight:700;
+  cursor:pointer;transition:opacity .15s;
+}
+.hch-wa-btn:hover{opacity:.9;}
+
+/* ════════════════════════════════
+   BLOCK: FOOTER
+   WP: Footer block (theme.json)
+   ════════════════════════════════ */
+.hch-footer{
+  background:var(--dark2);
+  border-top:1px solid var(--border-dark);
+  padding:32px 0 20px;
+}
+.hch-footer__inner{max-width:1280px;margin:0 auto;padding:0 16px;}
+.hch-footer__grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  padding-bottom:24px;
+  border-bottom:1px solid var(--border-dark);
+  margin-bottom:16px;
+}
+@media(min-width:640px){.hch-footer__grid{grid-template-columns:2fr 1fr 1fr;}}
+.hch-footer__brand p{font-size:12.5px;color:rgba(255,255,255,.26);line-height:1.6;margin-top:12px;max-width:240px;}
+.hch-footer__col h4{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;color:rgba(255,255,255,.2);margin-bottom:12px;text-transform:uppercase;}
+.hch-footer__col ul{list-style:none;}
+.hch-footer__col li{margin-bottom:7px;}
+.hch-footer__col a{font-size:12.5px;color:rgba(255,255,255,.38);transition:color .15s;}
+.hch-footer__col a:hover{color:var(--cyan);}
+.hch-footer__btm{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.hch-footer__copy{font-family:var(--f-mono);font-size:10px;color:rgba(255,255,255,.16);}
+.hch-footer__disc{font-size:10.5px;color:rgba(255,255,255,.13);max-width:420px;text-align:right;line-height:1.5;}
+@media(max-width:500px){.hch-footer__disc{text-align:left;}}
+
+/* ════════════════════════
+   MOBILE OPTIMISATIONS
+   ════════════════════════ */
+@media(max-width:400px){
+  .hch-hero__h1{font-size:24px;}
+  .hch-product__price{font-size:13px;}
+  .hch-product__name{font-size:11.5px;}
+}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.hch-hero{animation:fadeUp .45s ease both;}
+.hch-grid{animation:fadeUp .45s .07s ease both;}
+
+/* ════════════════════════════════
+   WP ADMIN BAR OFFSET (auto)
+   ════════════════════════════════ */
+.admin-bar .hch-header{top:32px;}
+.admin-bar .hch-catbar-wrap{top:calc(58px + 32px);}
+@media(max-width:782px){
+  .admin-bar .hch-header{top:46px;}
+  .admin-bar .hch-catbar-wrap{top:calc(58px + 46px);}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+  BLOCK 1: TICKER
+  WP: Custom HTML block → paste ticker HTML
+  ══════════════════════════════════════════════ -->
+<div class="hch-ticker">
+  <div class="hch-ticker__track">
+    <span>ALL PARTS 18% GST</span><span class="dot">·</span>
+    <span>PAN-INDIA DISPATCH</span><span class="dot">·</span>
+    <span>SAME-DAY BEFORE 2PM</span><span class="dot">·</span>
+    <span>GST INVOICE PROVIDED</span><span class="dot">·</span>
+    <span>500+ B2B PARTNERS</span><span class="dot">·</span>
+    <span>120+ CITIES</span><span class="dot">·</span>
+    <span>LFP · NMC · PMSM · BLDC</span><span class="dot">·</span>
+    <span>MADE IN INDIA</span><span class="dot">·</span>
+    <span>ALL PARTS 18% GST</span><span class="dot">·</span>
+    <span>PAN-INDIA DISPATCH</span><span class="dot">·</span>
+    <span>SAME-DAY BEFORE 2PM</span><span class="dot">·</span>
+    <span>GST INVOICE PROVIDED</span><span class="dot">·</span>
+    <span>500+ B2B PARTNERS</span><span class="dot">·</span>
+    <span>120+ CITIES</span><span class="dot">·</span>
+    <span>LFP · NMC · PMSM · BLDC</span><span class="dot">·</span>
+    <span>MADE IN INDIA</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  BLOCK 2: HEADER / NAV
+  WP: Site Header block
+  Logo = Site Logo block (Settings → Site Identity)
+  Search = WooCommerce Product Search widget
+  Cart = WooCommerce Cart Icon widget
+  ══════════════════════════════════════════════ -->
+<header class="hch-header">
+  <div class="hch-header__inner">
+    <a href="#" class="hch-logo">
+      <img src="/mnt/user-data/uploads/hch_electric_logo.png" alt="HCH Electric"/>
+    </a>
+    <div class="hch-search">
+      <span class="hch-search__ico">⌕</span>
+      <input class="hch-search__input" type="text" id="searchInput"
+        placeholder="Search parts, specs, SKUs…" oninput="doSearch()" autocomplete="off"/>
+    </div>
+    <button class="hch-cart-btn" id="cartBtn" onclick="openCart()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="hch-cart-btn__count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════
+  BLOCK 3: HERO
+  WP: Group block → editable with block editor
+  H1 = Heading block
+  Sub = Paragraph block
+  Stats = Columns block (3 cols)
+  ══════════════════════════════════════════════ -->
+<section class="hch-hero">
+  <!-- WP: Paragraph block -->
+  <div class="hch-hero__kicker">B2B SPECIALISTS · PAN-INDIA DISPATCH</div>
+  <!-- WP: Heading block (H1) -->
+  <h1 class="hch-hero__h1">
+    Every EV part.<br/>
+    <span class="c">Every spec.</span><br/>
+    <span class="g">One source.</span>
+  </h1>
+  <!-- WP: Paragraph block -->
+  <p class="hch-hero__sub">
+    Premium aftermarket spare parts for Indian electric scooters, e-rickshaws & e-cycles.
+  </p>
+  <!-- WP: Columns block — edit numbers directly in block editor -->
+  <div class="hch-hero__stats">
+    <div class="hch-hero__stat">
+      <div class="hch-hero__stat-num">500<span>+</span></div>
+      <div class="hch-hero__stat-label">B2B PARTNERS</div>
+    </div>
+    <div class="hch-hero__stat">
+      <div class="hch-hero__stat-num">10M<span>+</span></div>
+      <div class="hch-hero__stat-label">PARTS SHIPPED</div>
+    </div>
+    <div class="hch-hero__stat">
+      <div class="hch-hero__stat-num">120<span>+</span></div>
+      <div class="hch-hero__stat-label">CITIES</div>
+    </div>
+    <div class="hch-hero__stat">
+      <div class="hch-hero__stat-num">24/7</div>
+      <div class="hch-hero__stat-label">SUPPORT</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+  BLOCK 4: BRAND FILTER RAIL
+  WP: Shortcode [hch_brand_filter]
+  OR: WooCommerce Filter by Attribute widget
+  Brands managed in Products → Attributes → pa_brand
+  ══════════════════════════════════════════════ -->
+<div class="hch-brands">
+  <div class="hch-brands__inner">
+    <span class="hch-brands__label">MODELS</span>
+    <!-- Each chip = product attribute term → click filters WooCommerce archive -->
+    <span class="hch-brand-chip active" onclick="setBrand(this,'all')">All</span>
+    <span class="hch-brand-chip" onclick="setBrand(this,'ola')">OLA S1</span>
+    <span class="hch-brand-chip" onclick="setBrand(this,'ather')">Ather 450</span>
+    <span class="hch-brand-chip" onclick="setBrand(this,'chetak')">Bajaj Chetak</span>
+    <span class="hch-brand-chip" onclick="setBrand(this,'iqube')">TVS iQube</span>
+    <span class="hch-brand-chip" onclick="setBrand(this,'vida')">Hero Vida</span>
+    <span class="hch-brand-chip" onclick="setBrand(this,'ampere')">Ampere</span>
+    <span class="hch-brand-chip" onclick="setBrand(this,'okinawa')">Okinawa</span>
+    <span class="hch-brand-chip" onclick="setBrand(this,'revolt')">Revolt</span>
+    <span class="hch-brand-chip" onclick="setBrand(this,'erickshaw')">E-Rickshaw</span>
+    <span class="hch-brand-chip" onclick="setBrand(this,'local')">Local EVs</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  BLOCK 5: CATEGORY BAR
+  WP: WooCommerce Product Categories block
+  Categories managed in Products → Categories
+  ══════════════════════════════════════════════ -->
+<div class="hch-catbar-wrap">
+  <nav class="hch-catbar" id="catBar" aria-label="Product categories">
+    <!-- WP: each item = product_cat term with icon stored in term meta -->
+    <div class="hch-cat active" onclick="setCat(this,'all')"><span class="hch-cat__ico">⚡</span>All<span class="hch-cat__cnt">54+</span></div>
+    <div class="hch-cat" onclick="setCat(this,'battery')"><span class="hch-cat__ico">🔋</span>Battery & BMS<span class="hch-cat__cnt">124</span></div>
+    <div class="hch-cat" onclick="setCat(this,'charger')"><span class="hch-cat__ico">⚡</span>Chargers<span class="hch-cat__cnt">89</span></div>
+    <div class="hch-cat" onclick="setCat(this,'controller')"><span class="hch-cat__ico">⚙️</span>Controllers<span class="hch-cat__cnt">38</span></div>
+    <div class="hch-cat" onclick="setCat(this,'motor')"><span class="hch-cat__ico">🔩</span>Motors<span class="hch-cat__cnt">46</span></div>
+    <div class="hch-cat" onclick="setCat(this,'throttle')"><span class="hch-cat__ico">🎛️</span>Throttles<span class="hch-cat__cnt">62</span></div>
+    <div class="hch-cat" onclick="setCat(this,'cable')"><span class="hch-cat__ico">🔌</span>Cables<span class="hch-cat__cnt">210</span></div>
+    <div class="hch-cat" onclick="setCat(this,'dcdc')"><span class="hch-cat__ico">🔄</span>DC-DC<span class="hch-cat__cnt">29</span></div>
+    <div class="hch-cat" onclick="setCat(this,'brake')"><span class="hch-cat__ico">🛑</span>Brakes<span class="hch-cat__cnt">78</span></div>
+    <div class="hch-cat" onclick="setCat(this,'body')"><span class="hch-cat__ico">🏍️</span>Body Kits<span class="hch-cat__cnt">156</span></div>
+    <div class="hch-cat" onclick="setCat(this,'suspension')"><span class="hch-cat__ico">🔧</span>Suspension<span class="hch-cat__cnt">93</span></div>
+    <div class="hch-cat" onclick="setCat(this,'switch')"><span class="hch-cat__ico">💡</span>Switches<span class="hch-cat__cnt">54</span></div>
+    <div class="hch-cat" onclick="setCat(this,'erickshaw')"><span class="hch-cat__ico">🛺</span>E-Rickshaw<span class="hch-cat__cnt">140</span></div>
+    <div class="hch-cat" onclick="setCat(this,'ecycle')"><span class="hch-cat__ico">🚲</span>E-Cycle<span class="hch-cat__cnt">88</span></div>
+    <div class="hch-cat" onclick="setCat(this,'conversion')"><span class="hch-cat__ico">🧰</span>Conversion<span class="hch-cat__cnt">17</span></div>
+    <div class="hch-cat" onclick="setCat(this,'testing')"><span class="hch-cat__ico">🧪</span>Testing<span class="hch-cat__cnt">22</span></div>
+    <div class="hch-cat" onclick="setCat(this,'clearance')"><span class="hch-cat__ico">🏷️</span>Clearance</div>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════════════════════
+  BLOCK 6: PRODUCT GRID
+  WP: WooCommerce Products block
+  Or: [products ...] shortcode
+  Each product: Products → Add New
+  Custom fields (ACF):
+    - hch_spec (text)
+    - hch_moq (number)
+    - hch_brands (multi-select: ola,ather,chetak…)
+    - hch_badge (select: stock|hot|new|deal)
+  ══════════════════════════════════════════════ -->
+<main class="hch-shop">
+  <div class="hch-shop__head">
+    <div class="hch-shop__title" id="shopTitle">All Parts</div>
+    <div class="hch-shop__count" id="shopCount"></div>
+  </div>
+  <!-- WP: ul.products.columns-6 (WooCommerce renders this) -->
+  <div class="hch-grid" id="prodGrid"></div>
+</main>
+
+<!-- ══════════════════════════════════════════════
+  BLOCK 7: FOOTER
+  WP: Footer block
+  Navigation menus managed in Appearance → Menus
+  ══════════════════════════════════════════════ -->
+<footer class="hch-footer">
+  <div class="hch-footer__inner">
+    <div class="hch-footer__grid">
+      <div class="hch-footer__brand">
+        <a href="#"><img src="/mnt/user-data/uploads/hch_electric_logo.png" alt="HCH Electric" style="height:32px;"/></a>
+        <p>Aftermarket EV spare parts for Indian electric scooters, e-rickshaws & e-cycles.</p>
+      </div>
+      <div class="hch-footer__col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Battery & BMS</a></li>
+          <li><a href="#">Chargers</a></li>
+          <li><a href="#">Controllers</a></li>
+          <li><a href="#">Motors</a></li>
+          <li><a href="#">Cables</a></li>
+          <li><a href="#">Body Parts</a></li>
+        </ul>
+      </div>
+      <div class="hch-footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hchevinternational@gmail.com">hchevinternational@gmail.com</a></li>
+          <li><a href="#">GST Reg. Business</a></li>
+          <li><a href="#">18% GST on parts</a></li>
+          <li><a href="#">5% GST on chargers</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="hch-footer__btm">
+      <div class="hch-footer__copy">© 2026 HCH Electric. All rights reserved.</div>
+      <div class="hch-footer__disc">Not affiliated with Ola, Ather, Bajaj, TVS or Hero. Aftermarket parts only.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER — WooCommerce offcanvas cart -->
+<div class="hch-overlay" id="overlay" onclick="closeCart()"></div>
+<div class="hch-drawer" id="drawer">
+  <div class="hch-drawer__hd">
+    <div class="hch-drawer__title">Cart</div>
+    <button class="hch-drawer__close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="hch-drawer__items" id="drawerItems">
+    <div class="hch-empty"><span class="hch-empty__ico">🛒</span>Your cart is empty</div>
+  </div>
+  <div class="hch-drawer__ft">
+    <div class="hch-drawer__tot-row">
+      <div class="hch-drawer__tot-lbl">Subtotal (excl. GST)</div>
+      <div class="hch-drawer__tot-val" id="drawerTotal">₹0</div>
+    </div>
+    <div class="hch-drawer__gst">GST calculated at checkout · Invoice provided</div>
+    <button class="hch-wa-btn" onclick="checkoutWA()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order via WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   PRODUCT DATA
+   In WordPress: this is replaced by WooCommerce
+   product loop PHP template.
+   Custom fields via ACF:
+     hch_spec, hch_moq, hch_brands[], hch_badge
+   ══════════════════════════════════════════ */
+const P=[
+  {id:1,cat:'charger',brands:['all','ola','ather','chetak','iqube','vida'],icon:'⚡',name:'Lithium EV Charger 67.2V 6A',spec:'67.2V · 6A · NMC',price:848,moq:5,badge:'s',sku:'0108'},
+  {id:2,cat:'charger',brands:['all','ola','ather'],icon:'⚡',name:'Lithium EV Charger CQLI',spec:'67.2V · 6A · CQLI',price:1999,moq:2,badge:'h',sku:'0241'},
+  {id:3,cat:'charger',brands:['all','chetak','iqube'],icon:'⚡',name:'Lithium EV Charger LFP 69V',spec:'69V · 6A · LFP',price:898,moq:5,badge:'s',sku:'09C4'},
+  {id:4,cat:'charger',brands:['all','local','ampere'],icon:'⚡',name:'Lithium EV Charger 54.6V',spec:'54.6V · 6A · NMC',price:898,moq:5,badge:'s',sku:'09C5'},
+  {id:5,cat:'charger',brands:['all'],icon:'⚡',name:'Lithium EV Charger 54.6V 8A',spec:'54.6V · 8A · NMC',price:1199,moq:3,badge:'n',sku:'0478'},
+  {id:6,cat:'charger',brands:['all','local','erickshaw'],icon:'⚡',name:'Lead Acid EV Charger 60V',spec:'60V · 12A · VRLA',price:750,moq:10,badge:'s',sku:'LA60'},
+  {id:7,cat:'charger',brands:['all','erickshaw'],icon:'⚡',name:'E-Rickshaw Charger Fast',spec:'60V · 20A · Fast Charge',price:1400,moq:3,badge:'h',sku:'ER60'},
+  {id:8,cat:'battery',brands:['all','ola','local'],icon:'🔋',name:'EV Scooter BMS 48V',spec:'48V · 20A · LFP',price:650,moq:10,badge:'s',sku:'BMS48'},
+  {id:9,cat:'battery',brands:['all','ather','ola'],icon:'🔋',name:'EV Scooter BMS 60V',spec:'60V · 30A · NMC',price:820,moq:10,badge:'s',sku:'BMS60'},
+  {id:10,cat:'battery',brands:['all'],icon:'🔋',name:'Li-Ion Cell 18650',spec:'3.7V · 2500mAh',price:180,moq:50,badge:'h',sku:'CELL18'},
+  {id:11,cat:'battery',brands:['all','local'],icon:'🔋',name:'LFP Battery Pack 48V',spec:'48V · 30Ah · Grade-A',price:9800,moq:1,badge:'n',sku:'LFP48'},
+  {id:12,cat:'battery',brands:['all'],icon:'🔋',name:'Cell Holder 4S3P',spec:'18650 · 4S3P · ABS',price:120,moq:20,badge:'s',sku:'HOLD4S'},
+  {id:13,cat:'battery',brands:['all'],icon:'🔋',name:'Nickel Strip 0.15mm',spec:'Pure Nickel · 1M Roll',price:380,moq:10,badge:'s',sku:'NKSTRIP'},
+  {id:14,cat:'controller',brands:['all','local','ampere'],icon:'⚙️',name:'Sine Wave Controller 60V',spec:'60V · 40A · BLDC',price:1250,moq:5,badge:'s',sku:'SWC60'},
+  {id:15,cat:'controller',brands:['all','ola','ather'],icon:'⚙️',name:'FOC Motor Controller',spec:'48V · 60A · PMSM',price:2100,moq:2,badge:'n',sku:'FOC48'},
+  {id:16,cat:'controller',brands:['all','erickshaw'],icon:'⚙️',name:'E-Rickshaw Controller',spec:'60V · 80A · BLDC',price:1800,moq:3,badge:'h',sku:'ERC80'},
+  {id:17,cat:'controller',brands:['all','local'],icon:'⚙️',name:'Dual Mode Controller',spec:'48/60V · 45A · Auto',price:1450,moq:5,badge:'s',sku:'DMC45'},
+  {id:18,cat:'motor',brands:['all','local'],icon:'🔩',name:'Hub Motor Rear 1000W',spec:'1000W · PMSM · 48V',price:4200,moq:1,badge:'s',sku:'HMR10'},
+  {id:19,cat:'motor',brands:['all','ecycle'],icon:'🔩',name:'BLDC Mid Drive 500W',spec:'500W · BLDC · 36V',price:2800,moq:1,badge:'n',sku:'BDM5'},
+  {id:20,cat:'motor',brands:['all','erickshaw'],icon:'🔩',name:'E-Rickshaw Motor 1200W',spec:'1200W · PMDC · 60V',price:5500,moq:1,badge:'h',sku:'ERM12'},
+  {id:21,cat:'motor',brands:['all'],icon:'🔩',name:'Motor Hall Sensor',spec:'5V · 3-Phase · IP54',price:120,moq:20,badge:'s',sku:'MHS3'},
+  {id:22,cat:'throttle',brands:['all','ola','local'],icon:'🎛️',name:'Twist Throttle w/ Display',spec:'48V · Hall · IP65',price:320,moq:10,badge:'s',sku:'TTD48'},
+  {id:23,cat:'throttle',brands:['all'],icon:'🎛️',name:'Half Twist Throttle',spec:'48–72V · 3-Wire',price:180,moq:20,badge:'s',sku:'HTT72'},
+  {id:24,cat:'throttle',brands:['all'],icon:'🎛️',name:'Thumb Throttle Waterproof',spec:'36–72V · IP67',price:150,moq:20,badge:'h',sku:'TT72'},
+  {id:25,cat:'throttle',brands:['all'],icon:'🎛️',name:'Regen Brake Lever',spec:'48V · Hall · L/R',price:220,moq:10,badge:'n',sku:'RBL48'},
+  {id:26,cat:'cable',brands:['all'],icon:'🔌',name:'Battery Phase Cable Set',spec:'XT60 · 10AWG · 1M',price:180,moq:20,badge:'s',sku:'BPC10'},
+  {id:27,cat:'cable',brands:['all'],icon:'🔌',name:'Anderson Connector 50A',spec:'SB50 · 12–6AWG',price:95,moq:25,badge:'h',sku:'AND50'},
+  {id:28,cat:'cable',brands:['all'],icon:'🔌',name:'XT60 Connector Pair',spec:'Male+Female · Gold',price:45,moq:50,badge:'s',sku:'XT60'},
+  {id:29,cat:'cable',brands:['all'],icon:'🔌',name:'MX60 Connector Set',spec:'60A · High Current',price:120,moq:30,badge:'s',sku:'MX60'},
+  {id:30,cat:'cable',brands:['all'],icon:'🔌',name:'Silicone Wire 10AWG',spec:'10AWG · Red · 1M',price:55,moq:50,badge:'s',sku:'PVC10R'},
+  {id:31,cat:'dcdc',brands:['all'],icon:'🔄',name:'DC-DC Converter 48V→12V',spec:'48V→12V · 10A · Isolated',price:680,moq:5,badge:'s',sku:'DCDC12'},
+  {id:32,cat:'dcdc',brands:['all'],icon:'🔄',name:'DC-DC Converter USB 5V',spec:'60V→5V · 3A · USB',price:320,moq:10,badge:'n',sku:'DCDC5'},
+  {id:33,cat:'brake',brands:['all','local'],icon:'🛑',name:'Disc Brake Caliper 160mm',spec:'160mm · Hydraulic',price:550,moq:5,badge:'s',sku:'DBC160'},
+  {id:34,cat:'brake',brands:['all'],icon:'🛑',name:'Brake Disc Rotor 160mm',spec:'160mm · Stainless',price:280,moq:10,badge:'s',sku:'BDR160'},
+  {id:35,cat:'brake',brands:['all'],icon:'🛑',name:'Brake Pad Set 160mm',spec:'Semi-Metallic',price:120,moq:20,badge:'h',sku:'BPS160'},
+  {id:36,cat:'body',brands:['all','ola'],icon:'🏍️',name:'OLA S1 Front Fairing',spec:'OLA S1 Pro · ABS',price:1200,moq:2,badge:'n',sku:'OLA-FF'},
+  {id:37,cat:'body',brands:['all','local'],icon:'🏍️',name:'Scooter Side Panel Set',spec:'Universal · PP',price:850,moq:3,badge:'s',sku:'SPS-U'},
+  {id:38,cat:'body',brands:['all'],icon:'🏍️',name:'Mudguard Front 12"',spec:'Universal · ABS',price:320,moq:10,badge:'s',sku:'MG12F'},
+  {id:39,cat:'suspension',brands:['all','local'],icon:'🔧',name:'Front Fork Shock 12"',spec:'12" · 80mm Travel',price:780,moq:2,badge:'s',sku:'FFS12'},
+  {id:40,cat:'suspension',brands:['all'],icon:'🔧',name:'Rear Mono Shock 300mm',spec:'300mm · Adjustable',price:650,moq:2,badge:'h',sku:'RMS30'},
+  {id:41,cat:'suspension',brands:['all'],icon:'🔧',name:'Wheel Bearing 6202 Set',spec:'6202 · 2RS · 4pcs',price:180,moq:20,badge:'s',sku:'WB6202'},
+  {id:42,cat:'switch',brands:['all'],icon:'💡',name:'Key Lock Set 6-Wire',spec:'6-Wire · 3-Position',price:220,moq:10,badge:'s',sku:'KLS6'},
+  {id:43,cat:'switch',brands:['all'],icon:'💡',name:'LED Flasher Relay 12V',spec:'12V · 3-Pin · LED',price:85,moq:25,badge:'h',sku:'LFR12'},
+  {id:44,cat:'switch',brands:['all'],icon:'💡',name:'MOSFET 75N75',spec:'75V · 75A · TO-247',price:65,moq:30,badge:'s',sku:'MOS75'},
+  {id:45,cat:'switch',brands:['all'],icon:'💡',name:'Headlight LED 18W',spec:'12V · 18W · COB',price:250,moq:10,badge:'n',sku:'HLB18'},
+  {id:46,cat:'erickshaw',brands:['all','erickshaw'],icon:'🛺',name:'E-Rickshaw Charger 60V',spec:'60V · 20A · Auto Cut',price:1400,moq:3,badge:'h',sku:'ERC-60'},
+  {id:47,cat:'erickshaw',brands:['all','erickshaw'],icon:'🛺',name:'Rickshaw Brake Shoe',spec:'Universal · F/R',price:180,moq:10,badge:'s',sku:'RBS-U'},
+  {id:48,cat:'ecycle',brands:['all','ecycle'],icon:'🚲',name:'E-Cycle Controller 36V',spec:'36V · 15A · 6MOS',price:680,moq:5,badge:'s',sku:'ECC36'},
+  {id:49,cat:'ecycle',brands:['all','ecycle'],icon:'🚲',name:'PAS Pedal Assist Sensor',spec:'36V · 8-Magnet',price:320,moq:10,badge:'n',sku:'PAS8'},
+  {id:50,cat:'conversion',brands:['all'],icon:'🧰',name:'EV Conversion Kit 48V',spec:'48V · 500W · Complete',price:8500,moq:1,badge:'h',sku:'CVKIT48'},
+  {id:51,cat:'testing',brands:['all'],icon:'🧪',name:'Battery Capacity Tester',spec:'0–100V · 0–20A',price:2200,moq:1,badge:'n',sku:'BCT100'},
+  {id:52,cat:'testing',brands:['all'],icon:'🧪',name:'Cell IR Meter YR1035+',spec:'4-Wire · 0–9999mΩ',price:3500,moq:1,badge:'s',sku:'CIR35'},
+  {id:53,cat:'clearance',brands:['all'],icon:'🏷️',name:'Mixed Cable Lot 50pcs',spec:'Assorted · Bulk',price:499,moq:1,badge:'d',sku:'CL-CAB'},
+  {id:54,cat:'clearance',brands:['all'],icon:'🏷️',name:'Old Stock BMS 30A 36V',spec:'36V · 30A · Clearance',price:180,moq:5,badge:'d',sku:'CL-BMS'},
+];
+
+const BDGE={s:['b-s','IN STOCK'],h:['b-h','POPULAR'],n:['b-n','NEW'],d:['b-d','DEAL']};
+const CATNAME={all:'All Parts',battery:'Battery & BMS',charger:'Chargers',controller:'Controllers',motor:'Motors',throttle:'Throttles',cable:'Cables & Connectors',dcdc:'DC-DC Converters',brake:'Brake Parts',body:'Body Kits',suspension:'Suspension',switch:'Switches & Flashers',erickshaw:'E-Rickshaw Parts',ecycle:'E-Cycle Parts',conversion:'Conversion Kits',testing:'Testing Machines',clearance:'Clearance Deals'};
+
+let cart=[],curCat='all',curBrand='all',srchQ='';
+
+function render(){
+  const q=srchQ.toLowerCase();
+  const list=P.filter(p=>{
+    const cOk=curCat==='all'||p.cat===curCat;
+    const bOk=curBrand==='all'||p.brands.includes(curBrand);
+    const sOk=!q||p.name.toLowerCase().includes(q)||p.spec.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q);
+    return cOk&&bOk&&sOk;
+  });
+  document.getElementById('shopCount').textContent=list.length+' item'+(list.length!==1?'s':'');
+  const g=document.getElementById('prodGrid');
+  if(!list.length){g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:52px 0;color:rgba(255,255,255,.18);font-size:13px;">No products found</div>`;return;}
+  g.innerHTML=list.map(p=>{
+    const[bc,bt]=BDGE[p.badge]||BDGE.s;
+    return`<div class="hch-product" onclick="addCart(${p.id})">
+      <div class="hch-product__img">
+        <span>${p.icon}</span>
+        <div class="hch-badge ${bc}">${bt}</div>
+        <button class="hch-product__qadd" onclick="e=event;e.stopPropagation();addCart(${p.id})">+</button>
+      </div>
+      <div class="hch-product__body">
+        <div class="hch-product__sku">${p.spec} · ${p.sku}</div>
+        <div class="hch-product__name">${p.name}</div>
+        <div class="hch-product__foot">
+          <div>
+            <div class="hch-product__price">₹${p.price.toLocaleString('en-IN')}</div>
+            <div class="hch-product__note">/pc excl. GST</div>
+          </div>
+          <div class="hch-moq">MOQ ${p.moq}</div>
+          <button class="hch-product__cart" onclick="e=event;e.stopPropagation();addCart(${p.id})">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setCat(el,cat){
+  document.querySelectorAll('.hch-cat').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');curCat=cat;
+  document.getElementById('shopTitle').textContent=CATNAME[cat]||cat;
+  render();
+}
+function setBrand(el,brand){
+  document.querySelectorAll('.hch-brand-chip').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');curBrand=brand;render();
+}
+function doSearch(){srchQ=document.getElementById('searchInput').value;render();}
+
+// CART
+function addCart(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  const ex=cart.find(c=>c.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:p.moq});
+  renderCart();updateCount();
+  const b=document.getElementById('cartBtn');
+  b.style.background='#00E87A';
+  setTimeout(()=>{b.style.background='';},350);
+}
+function updateCount(){document.getElementById('cartCount').textContent=cart.reduce((s,c)=>s+c.qty,0);}
+function renderCart(){
+  const el=document.getElementById('drawerItems');
+  if(!cart.length){el.innerHTML='<div class="hch-empty"><span class="hch-empty__ico">🛒</span>Your cart is empty</div>';document.getElementById('drawerTotal').textContent='₹0';return;}
+  el.innerHTML=cart.map(c=>`
+    <div class="hch-ci">
+      <div class="hch-ci__ico">${c.icon}</div>
+      <div class="hch-ci__info">
+        <div class="hch-ci__name">${c.name}</div>
+        <div class="hch-ci__spec">${c.spec} · ${c.sku}</div>
+        <div class="hch-ci__row">
+          <div class="qty">
+            <button class="qty__btn" onclick="chQ(${c.id},-1)">−</button>
+            <span class="qty__val">${c.qty}</span>
+            <button class="qty__btn" onclick="chQ(${c.id},1)">+</button>
+          </div>
+          <div class="hch-ci__price">₹${(c.price*c.qty).toLocaleString('en-IN')}</div>
+          <button class="hch-ci__rm" onclick="rmCart(${c.id})">✕</button>
+        </div>
+      </div>
+    </div>`).join('');
+  document.getElementById('drawerTotal').textContent='₹'+cart.reduce((s,c)=>s+c.price*c.qty,0).toLocaleString('en-IN');
+}
+function chQ(id,d){const c=cart.find(x=>x.id===id);if(!c)return;c.qty=Math.max(c.moq,c.qty+d);renderCart();updateCount();}
+function rmCart(id){cart=cart.filter(c=>c.id!==id);renderCart();updateCount();}
+function openCart(){document.getElementById('overlay').classList.add('open');document.getElementById('drawer').classList.add('open');document.body.style.overflow='hidden';}
+function closeCart(){document.getElementById('overlay').classList.remove('open');document.getElementById('drawer').classList.remove('open');document.body.style.overflow='';}
+function checkoutWA(){
+  if(!cart.length)return;
+  const lines=cart.map(c=>`• ${c.name} (${c.spec}) x${c.qty} @ ₹${c.price}/pc = ₹${(c.price*c.qty).toLocaleString('en-IN')}`).join('\n');
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const msg=`Hi HCH Electric, I'd like to order:\n\n${lines}\n\nSubtotal: ₹${total.toLocaleString('en-IN')} (excl. GST)\n\nPlease confirm & share GST invoice.`;
+  window.open('https://wa.me/919999999999?text='+encodeURIComponent(msg),'_blank');
+}
+
+render();
+</script>
+</body>
+</html>
